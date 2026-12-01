@@ -311,8 +311,9 @@ test("returns a Workers AI answer for a valid question", async () => {
   assert.match(systemMessage, /November 2023 to February 2024/);
   assert.doesNotMatch(systemMessage, /University of Oxford\) on efficient text search algorithms/);
   assert.doesNotMatch(systemMessage, /lists seven publication and manuscript records/i);
-  assert.match(systemMessage, /SILICA[^\n]*accepted to Findings of EACL 2027 on November 13, 2026/);
-  assert.match(systemMessage, /SILICA[^\n]*https:\/\/pengcheng-xu\.com\/files\/SILICA_EACL2027_Findings\.pdf/);
+  assert.match(systemMessage, /SILICA[^\n]*accepted to Findings of EACL 2027\. The acceptance email was received on November 14, 2026 \(China time; November 13 UTC\)/);
+  assert.match(systemMessage, /SILICA[^\n]*arXiv:2611\.37377 v1, submitted on November 27, 2026: https:\/\/arxiv\.org\/abs\/2611\.37377v1; PDF: https:\/\/arxiv\.org\/pdf\/2611\.37377v1/);
+  assert.match(systemMessage, /SILICA[^\n]*An ACL Anthology proceedings version has not been verified/);
   assert.match(systemMessage, /SILICA[^\n]*Its authors are Pengcheng Xu and Xinyu Guan, in that order/i);
   assert.doesNotMatch(systemMessage, /(?:ICLR|CVPR|AAAI) 2027|openreview\.net\/(?:forum|pdf)/i);
   assert.match(systemMessage, /preserve the spelling and capitalization "kai wei"/);

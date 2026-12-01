@@ -103,6 +103,7 @@ test("Life Photo JPEG fallbacks expose no private metadata blocks", () => {
 const index = readFileSync(asset("index.html"), "utf8");
 const life = readFileSync(asset("life.html"), "utf8");
 const releaseToken = "20261124-photo-speed-1";
+const agentScriptToken = "20261201-silica-arxiv-1";
 
 test("homepage uses the prioritized responsive portrait while Life keeps gallery-only images", () => {
   const portraits = tags(index, "img").filter((tag) => attribute(tag, "src") === `images/generated/${avatarStem}-528.jpg`);
@@ -254,7 +255,7 @@ test("both pages use the release cache token for changed CSS and JavaScript", ()
     const scripts = tags(page, "script").filter((tag) => /^phd-main\.js(?:\?|$)/.test(attribute(tag, "src") ?? ""));
 
     assert.equal(scripts.length, 1, "page must load the changed JavaScript through one script element");
-    assert.equal(attribute(scripts[0], "src"), `phd-main.js?v=${releaseToken}`);
+    assert.equal(attribute(scripts[0], "src"), `phd-main.js?v=${agentScriptToken}`);
     assert.equal(attribute(scripts[0], "type"), "module");
     assert.doesNotMatch(page, /20260806-profile-release-2|20261008-publications-1|20261008-editorial-1(?!\d)/);
   }

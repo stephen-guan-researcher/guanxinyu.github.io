@@ -217,12 +217,12 @@ test("News shows five recent updates and keeps ten historical entries in a close
   assert.ok(preview[0].start < archive[0].start, "the latest four updates appear before the older archive");
   const items = withClass(news, "news-item");
   assert.deepEqual(items, [...previewItems, ...archivedItems], "splitting lists must not duplicate or reorder any update");
-  const expectedDates = ["2026-11", "2026-11-14", "2026-11-13", "2026-11-10", "2026-10-27", "2026-10-10", "2026-10-08", "2026-10-03", "2026-09", "2026-08-21", "2026-08", "2026-08", "2026-06", "2026-02"];
+  const expectedDates = ["2026-11", "2026-11-14", "2026-11-14", "2026-11-10", "2026-10-27", "2026-10-10", "2026-10-08", "2026-10-03", "2026-09", "2026-08-21", "2026-08", "2026-08", "2026-06", "2026-02"];
   const expectedStates = ["Submitted", "Accepted", "Accepted", "Accepted", "Preprint", "Preprint", "Preprint", "Submitted", "Updated", "Submitted", "Accepted", "Submitted", "Preprint", "Career"];
   const expectedText = [
     "Submitted two papers to CVPR 2027.",
     "CICL was accepted at ICONIP 2026. The chapter is at the proof stage for Springer CCIS 3202.",
-    "SILICA was accepted to Findings of EACL 2027. The author PDF and project materials are available.",
+    "SILICA was accepted to Findings of EACL 2027. The arXiv preprint and project materials are available.",
     "Nominate-then-Adjudicate was accepted as a short paper at IEEE BigData 2026. The revised arXiv v3 is available.",
     "QESChunker is available as an arXiv preprint.",
     "The Runtime Stack survey is available on HEP Preprint.",
@@ -238,7 +238,7 @@ test("News shows five recent updates and keeps ten historical entries in a close
   const expectedLinks = [
     [],
     ["#paper-cicl", "https://link.springer.com/book/9789819281398"],
-    ["#paper-silica", "https://pengcheng-xu.com/files/SILICA_EACL2027_Findings.pdf", "https://explcre.github.io/silica/"],
+    ["#paper-silica", "https://arxiv.org/abs/2611.37377v1", "https://explcre.github.io/silica/"],
     ["#paper-nominate-adjudicate", "https://arxiv.org/abs/2610.29391v3"],
     ["#paper-qeschunker", "https://arxiv.org/abs/2610.36557"],
     ["#paper-runtime-survey", "https://preprint.hep.com.cn/10.3868/HEPPreprint20261010.19328.V1"],
@@ -397,7 +397,7 @@ test("the homepage displays a single total for papers, manuscripts, and all pate
 
 test("verified public paper destinations and conservative manuscript states stay attached to their rows", () => {
   const publicLinks = [
-    [knownPapers[3][0], "https://explcre.github.io/silica/"],
+    [knownPapers[3][0], "https://arxiv.org/abs/2611.37377v1"],
     [knownPapers[7][0], "https://arxiv.org/abs/2610.29391"],
     [knownPapers[0][0], "https://arxiv.org/abs/2610.04795"],
     [knownPapers[1][0], "https://arxiv.org/abs/2610.12744"],
@@ -420,7 +420,7 @@ test("verified public paper destinations and conservative manuscript states stay
     [knownPapers[0][0], "Submitted", /Submitted to ICASSP 2027/],
     [knownPapers[1][0], "Preprint", /arXiv:2610\.12744/],
     [knownPapers[2][0], "Preprint", /arXiv:2610\.36557/],
-    [knownPapers[3][0], "Accepted", /EACL 2027.*Findings.*Accepted Nov 2026/],
+    [knownPapers[3][0], "Accepted", /EACL 2027.*Findings.*Accepted Nov 14, 2026/],
     [knownPapers[4][0], "Accepted", /ICONIP 2026.*Springer CCIS/],
     [knownPapers[5][0], "Preprint", /arXiv:2512\.16927/],
     [knownPapers[6][0], "Published", /ICASSP 2025/],

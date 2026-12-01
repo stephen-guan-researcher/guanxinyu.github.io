@@ -11,6 +11,7 @@ const behavior = read("phd-main.js");
 const lifeExists = existsSync(new URL("../life.html", import.meta.url));
 const life = lifeExists ? read("life.html") : "";
 const releaseToken = "20261124-photo-speed-1";
+const agentScriptToken = "20261201-silica-arxiv-1";
 const freshLifeFilenames = [
   "sunny-patio.jpg", "steaming-pool-boardwalk.jpg", "las-vegas-sign.jpg", "desert-road.jpg", "desert-house.jpg",
   "mirror-portrait.jpg", "living-room-reading.jpg", "patio-chair.jpg", "patio-red-drink.jpg", "poolside-closeup.jpg",
@@ -36,7 +37,7 @@ function assertReleaseAssets(page) {
   assert.ok(script, "page must load the shared behavior through a script element");
   assert.match(stylesheet, new RegExp(`\\bhref="phd-styles\\.css\\?v=${releaseToken}"`));
   assert.match(page, new RegExp(`<link\\b(?=[^>]*\\brel="stylesheet")(?=[^>]*\\bhref="editorial-styles\\.css\\?v=${releaseToken}")[^>]*>`));
-  assert.match(script, new RegExp(`\\bsrc="phd-main\\.js\\?v=${releaseToken}"`));
+  assert.match(script, new RegExp(`\\bsrc="phd-main\\.js\\?v=${agentScriptToken}"`));
   assert.match(script, /\btype="module"/);
   assert.doesNotMatch(page, /20260806-profile-release-2/);
 }
@@ -109,7 +110,7 @@ test("News presents the Findings announcement and the retained milestones in rev
   const dates = [...news.matchAll(/<time datetime="([^"]+)">/g)].map((match) => match[1]);
 
   assert.equal(items.length, 14, "News includes the latest activity and earlier milestones");
-  assert.deepEqual(dates, ["2026-11", "2026-11-14", "2026-11-13", "2026-11-10", "2026-10-27", "2026-10-10", "2026-10-08", "2026-10-03", "2026-09", "2026-08-21", "2026-08", "2026-08", "2026-06", "2026-02"]);
+  assert.deepEqual(dates, ["2026-11", "2026-11-14", "2026-11-14", "2026-11-10", "2026-10-27", "2026-10-10", "2026-10-08", "2026-10-03", "2026-09", "2026-08-21", "2026-08", "2026-08", "2026-06", "2026-02"]);
   assert.match(items[0], /<span>Submitted<\/span>/);
   assert.match(items[0], /<p>Submitted two papers to CVPR 2027\.<\/p>/);
   assert.doesNotMatch(items[0], /<a\b|submission #[0-9]+/i);
@@ -119,6 +120,7 @@ test("News presents the Findings announcement and the retained milestones in rev
   }
   assert.match(items[1], /href="#paper-cicl"[^>]*>CICL<\/a> was accepted at ICONIP 2026.*at the proof stage for <a href="https:\/\/link\.springer\.com\/book\/9789819281398"/);
   assert.match(items[2], /href="#paper-silica"[^>]*>SILICA<\/a> was accepted to Findings of EACL 2027/);
+  assert.match(items[2], /href="https:\/\/arxiv\.org\/abs\/2611\.37377v1"[^>]*>arXiv preprint<\/a>/);
   assert.match(items[3], /accepted as a short paper at IEEE BigData 2026/);
   assert.match(items[3], /https:\/\/arxiv\.org\/abs\/2610\.29391v3/);
   for (const status of ["Accepted", "Updated", "Submitted", "Preprint", "Career"]) {
@@ -871,9 +873,13 @@ test("SILICA and TIMBRE retain their verified public statuses", () => {
 
   const silica = cardWithText("publication-card", silicaTitle);
   assert.match(silica, /class="status-label">Accepted/);
-  assert.match(silica, /EACL 2027 · Findings · Accepted Nov 2026/);
+  assert.match(silica, /EACL 2027 · Findings · Accepted Nov 14, 2026 · arXiv:2611\.37377/);
+  assert.match(silica, /<h3><a\b[^>]*href="https:\/\/arxiv\.org\/abs\/2611\.37377v1"/);
+  assert.doesNotMatch(silica, /class="status-label">Published/);
   for (const [label, url] of [
-    ["PDF", "https://pengcheng-xu.com/files/SILICA_EACL2027_Findings.pdf"],
+    ["arXiv", "https://arxiv.org/abs/2611.37377v1"],
+    ["PDF", "https://arxiv.org/pdf/2611.37377v1"],
+    ["Project", "https://explcre.github.io/silica/"],
     ["Code", "https://github.com/explcre/silica"],
     ["Dataset", "https://huggingface.co/datasets/ryan1025-x/silica"],
   ]) {

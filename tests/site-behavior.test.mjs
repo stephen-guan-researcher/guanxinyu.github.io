@@ -562,7 +562,8 @@ test("buildAgentReply classifies the corrected manuscript venues as publications
 
   const reply = site.buildAgentReply("Summarize your latest papers");
   assert.doesNotMatch(reply.answer, /PIVOT|Choosing When to Refine Prompts/);
-  assert.match(reply.answer, /was accepted to Findings of EACL 2027 on November 13, 2026/);
+  assert.match(reply.answer, /was accepted to Findings of EACL 2027\. The acceptance email was received on November 14, 2026 \(China time; November 13 UTC\)/);
+  assert.match(reply.answer, /2611\.37377 v1\) was submitted on November 27, 2026: https:\/\/arxiv\.org\/abs\/2611\.37377v1; PDF: https:\/\/arxiv\.org\/pdf\/2611\.37377v1/);
   assert.doesNotMatch(reply.answer, /KL regularization|ZCPO|1RCulySJU5/i,
     "browser publication facts must not attribute the unresolved KL manuscript to the owner");
   assert.match(reply.answer, /TIMBRE: Teaching Time Series Forecasters to Read, Remember, and Reconcile/);
